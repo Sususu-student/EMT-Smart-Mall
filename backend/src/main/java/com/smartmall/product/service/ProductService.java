@@ -21,6 +21,7 @@ import com.smartmall.product.mapper.ProductMapper;
 import com.smartmall.product.mapper.ProductReviewMapper;
 import com.smartmall.user.entity.BrowseHistory;
 import com.smartmall.user.entity.Favorite;
+import com.smartmall.user.entity.SysUser;
 import com.smartmall.user.mapper.BrowseHistoryMapper;
 import com.smartmall.user.mapper.FavoriteMapper;
 import com.smartmall.user.mapper.SysUserMapper;
@@ -300,7 +301,36 @@ public class ProductService {
                         .eq(ProductReview::getProductId, productId)
                         .eq(ProductReview::getStatus, 1)
                         .orderByDesc(ProductReview::getCreatedAt));
+        // 早期版本把登录账号写进了 username 字段，这里按 userId 回填成昵称，
+        // 让历史评价与新评价显示口径一致（用户改了昵称也能自动跟上）
+        List<ProductReview> records = page.getRecords();
+        if (records != null && !records.isEmpty()) {
+            Set<String> userIds = records.stream()
+                    .map(ProductReview::getUserId)
+                    .filter(StringUtils::hasText)
+                    .collect(Collectors.toSet());
+            if (!userIds.isEmpty()) {
+                Map<String, String> names = userMapper.selectBatchIds(userIds).stream()
+                        .collect(Collectors.toMap(SysUser::getId, this::displayNameOf, (a, b) -> a));
+                records.forEach(r -> {
+                    String name = names.get(r.getUserId());
+                    if (StringUtils.hasText(name)) {
+                        r.setUsername(name);
+                    }
+                });
+            }
+        }
         return PageResult.of(page);
+    }
+
+    /** 昵称优先、账号兜底，查不到用户时返回 null 交给调用方决定。 */
+    private String displayName(String userId) {
+        SysUser user = userMapper.selectById(userId);
+        return user == null ? null : displayNameOf(user);
+    }
+
+    private String displayNameOf(SysUser user) {
+        return StringUtils.hasText(user.getNickname()) ? user.getNickname() : user.getUsername();
     }
 
     @Transactional
@@ -319,7 +349,9 @@ public class ProductService {
         ProductReview review = new ProductReview();
         review.setProductId(productId);
         review.setUserId(userId);
-        review.setUsername(AuthContext.require().username());
+        // 评价上展示的应该是昵称（如「1 号」），而不是登录账号（如「seller」），
+        // 与页面右上角、个人中心等处「昵称优先、账号兜底」的口径保持一致
+        review.setUsername(displayName(userId));
         review.setRating(request.getRating());
         review.setContent(request.getContent());
         review.setStatus(1);
