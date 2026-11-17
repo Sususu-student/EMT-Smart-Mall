@@ -31,3 +31,6 @@ backend/src/main/resources/application-secret.yml
 Thumbs.db
 uploads/
 evaluation/reports/
+
+# Office 临时锁文件
+~$*
