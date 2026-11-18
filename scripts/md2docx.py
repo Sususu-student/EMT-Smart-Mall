@@ -202,6 +202,8 @@ def add_code_block(doc, lines, lang=""):
     pf.space_before = Pt(6)
     pf.space_after = Pt(10)
     pf.line_spacing = 1.25
+    # 空行在 Word 段落里会被压成 0 高，代码块的分段间距会消失，统一补一个空格
+    lines = [l if l.strip() else " " for l in lines]
     if is_tree and len(lines) <= 40:
         pf.keep_together = True
     set_para_shading(p, CODE_BG)
