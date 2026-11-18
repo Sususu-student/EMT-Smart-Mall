@@ -10,8 +10,8 @@ from docx.enum.section import WD_SECTION
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-SRC = "G:/EMT/README.md"
-OUT = "G:/EMT/docs/智选商城-项目说明文档.docx"
+SRC = os.environ.get("MD_SRC", "G:/EMT/README.md")
+OUT = os.environ.get("MD_OUT", "G:/EMT/docs/智选商城-项目说明文档.docx")
 IMG_BASE = "G:/EMT"
 
 ACCENT = RGBColor(0xC2, 0x6A, 0x2B)   # 品牌橘
@@ -215,16 +215,45 @@ def add_code_block(doc, lines, lang=""):
 
 
 def add_quote(doc, lines):
-    text = " ".join(l.strip() for l in lines)
-    p = doc.add_paragraph()
-    pf = p.paragraph_format
-    pf.left_indent = Cm(0.4)
-    pf.space_before = Pt(6)
-    pf.space_after = Pt(10)
-    pf.line_spacing = 1.5
-    set_para_shading(p, QUOTE_BG)
-    set_para_border(p, "left", "C26A2B", 18, 10)
-    add_inline(p, text, size=10, color=MUTED)
+    """引用块：解析成「段落 + 列表项」序列后逐段渲染。
+
+    早先的实现把所有行用空格拼成一段，导致引用块里的 `- ` 列表被压成行内
+    文字、`**粗体**` 也被当普通文本。这里改为保留块内结构：空行分段，
+    `- ` 开头的行渲染成带项目符号的独立段落。
+    """
+    blocks, cur = [], []
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            if cur:
+                blocks.append(cur)
+                cur = []
+            continue
+        if line.startswith("- "):
+            if cur:
+                blocks.append(cur)
+                cur = []
+            blocks.append([line])
+            continue
+        cur.append(line)
+    if cur:
+        blocks.append(cur)
+
+    for idx, block in enumerate(blocks):
+        p = doc.add_paragraph()
+        pf = p.paragraph_format
+        pf.left_indent = Cm(0.9 if block[0].startswith("- ") else 0.4)
+        pf.first_line_indent = Cm(-0.4) if block[0].startswith("- ") else Cm(0)
+        # 段间距取 0，让相邻段落的左侧竖线连成一条，不出现断口
+        pf.space_before = Pt(0)
+        pf.space_after = Pt(0)
+        pf.line_spacing = 1.5
+        set_para_shading(p, QUOTE_BG)
+        set_para_border(p, "left", "C26A2B", 18, 10)
+        text = " ".join(block)
+        if text.startswith("- "):
+            text = "• " + text[2:]
+        add_inline(p, text, size=10, color=MUTED)
 
 
 def col_widths(rows, cols, total_in=6.1):
@@ -332,7 +361,11 @@ def parse_md(path):
 
 
 def convert():
-    lines = parse_md(SRC)
+    convert_file(SRC, OUT)
+
+
+def convert_file(src, out):
+    lines = parse_md(src)
     doc = Document()
     style_document(doc)
     add_page_number_footer(doc)
@@ -499,9 +532,9 @@ def convert():
     if in_code and code_buf:
         add_code_block(doc, code_buf, code_lang)
 
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    doc.save(OUT)
-    print("saved:", OUT, os.path.getsize(OUT), "bytes")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    doc.save(out)
+    print("saved:", out, os.path.getsize(out), "bytes")
 
 
 if __name__ == "__main__":
