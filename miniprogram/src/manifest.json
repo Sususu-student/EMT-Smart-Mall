@@ -1,0 +1,31 @@
+{
+  "name": "智选商城",
+  "appid": "__UNI__SMARTMALL",
+  "description": "AI 智能导购电商小程序",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true
+  },
+  "quickapp": {},
+  "mp-weixin": {
+    "appid": "wx313821ec0af5f912",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "permission": {},
+    "requiredPrivateInfos": []
+  },
+  "h5": {
+    "title": "智选商城",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "vueVersion": "3"
+}

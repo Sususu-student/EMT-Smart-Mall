@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import NotificationBell from '@/components/NotificationBell.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
+import PrismLogo from '@/components/PrismLogo.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -45,7 +46,7 @@ function logout() {
   <div class="admin-shell">
     <aside class="admin-sidebar">
       <router-link to="/admin" class="admin-logo">
-        <span class="logo-mark">智</span>
+        <PrismLogo :size="36" :animated="'hover'" />
         <div>
           <strong>智选后台</strong>
           <small>ADMIN CONSOLE</small>
@@ -109,7 +110,7 @@ function logout() {
     <el-drawer v-model="drawer" direction="ltr" size="76%" :with-header="false">
       <div class="drawer-admin">
         <div class="admin-logo">
-          <span class="logo-mark">智</span>
+          <PrismLogo :size="36" :animated="false" />
           <div><strong>智选后台</strong><small>ADMIN CONSOLE</small></div>
         </div>
         <nav class="admin-nav">

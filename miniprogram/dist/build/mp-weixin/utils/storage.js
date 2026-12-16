@@ -1,0 +1,1 @@
+"use strict";const t=require("../common/vendor.js"),e={get(e){try{const r=t.index.getStorageSync(e);if(!r)return null;if("string"==typeof r)try{return JSON.parse(r)}catch{return r}return r}catch{return null}},set(e,r){try{const n="object"==typeof r?JSON.stringify(r):r;t.index.setStorageSync(e,n)}catch{}},remove(e){try{t.index.removeStorageSync(e)}catch{}}};exports.storage=e;

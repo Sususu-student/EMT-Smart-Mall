@@ -1,0 +1,1 @@
+"use strict";exports.API_BASE="http://localhost:8080/api",exports.TOKEN_KEY="sg_token",exports.USER_KEY="sg_user",exports.resolveAssetUrl=function(t){return t?/^(https?:)?\/\//.test(t)||t.startsWith("data:")||t.startsWith("blob:")?t:`http://localhost:8080${t.startsWith("/")?"":"/"}${t}`:""};

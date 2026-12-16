@@ -13,6 +13,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import NotificationBell from '@/components/NotificationBell.vue'
+import PrismLogo from '@/components/PrismLogo.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 
 const route = useRoute()
@@ -144,9 +145,9 @@ watch(() => route.fullPath, () => {
     <!-- 侧栏：桌面端常驻，移动端抽屉 -->
     <aside class="user-sidebar" :class="{ open: drawer }">
       <router-link to="/" class="sidebar-logo">
-        <span class="logo-mark">智</span>
+        <PrismLogo :size="36" :animated="'hover'" />
         <div>
-          <strong>智选商城</strong>
+          <strong>智选</strong>
           <small>{{ brandSub }}</small>
         </div>
       </router-link>

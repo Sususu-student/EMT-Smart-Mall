@@ -577,7 +577,7 @@ public class GuideAgentService {
             reply = llmService.completeFast(promptService.text("chitchat.system"), message);
         }
         if (reply == null) {
-            reply = "你好，我是智选商城的智能导购助手。你可以直接描述需求，比如“想买跑步用的蓝牙耳机，预算 300 以内”，"
+            reply = "你好，我是智选的智能导购助手。你可以直接描述需求，比如“想买跑步用的蓝牙耳机，预算 300 以内”，"
                     + "我也可以帮你对比商品、查询订单或加入购物车。";
         }
         response.setReply(reply);

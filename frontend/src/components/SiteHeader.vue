@@ -6,6 +6,7 @@ import { useCartStore } from '@/stores/cart'
 import { useCompareStore } from '@/stores/compare'
 import NotificationBell from './NotificationBell.vue'
 import ThemeToggle from './ThemeToggle.vue'
+import PrismLogo from './PrismLogo.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -69,11 +70,11 @@ function onCommand(command: string) {
 
     <header class="header">
       <div class="container header-inner">
-        <router-link to="/" class="brand" aria-label="智选商城首页">
-          <span class="brand-mark">智</span>
+        <router-link to="/" class="brand" aria-label="智选商场首页">
+          <PrismLogo :size="42" />
           <span class="brand-text">
-            <strong>智选商城</strong>
-            <small>SMART GUIDE MALL</small>
+            <strong>智选</strong>
+            <small>PRISMALL</small>
           </span>
         </router-link>
 
@@ -136,8 +137,8 @@ function onCommand(command: string) {
     <el-drawer v-model="drawer" direction="rtl" size="78%" :with-header="false" :append-to-body="true">
       <div class="mobile-menu">
         <div class="mobile-brand">
-          <span class="brand-mark">智</span>
-          <strong>智选商城</strong>
+          <PrismLogo :size="34" :animated="false" />
+          <strong>智选</strong>
         </div>
         <form class="mobile-search" @submit.prevent="submitSearch">
           <el-input v-model="keyword" size="large" placeholder="搜索商品" @keyup.enter="submitSearch">

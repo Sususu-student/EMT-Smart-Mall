@@ -8,6 +8,7 @@ import { useCartStore } from '@/stores/cart'
 import type { Product } from '@/types'
 import { money } from '@/utils/format'
 import ProductImage from '@/components/ProductImage.vue'
+import PrismLogo from '@/components/PrismLogo.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -188,10 +189,10 @@ function useDemo(role: 'user' | 'admin' | 'seller') {
   <div class="auth-page">
     <div class="auth-visual">
       <router-link to="/" class="auth-brand">
-        <span class="brand-mark">智</span>
+        <PrismLogo :size="42" />
         <span>
-          <strong>智选商城</strong>
-          <small>SMART GUIDE MALL</small>
+          <strong>智选</strong>
+          <small>PRISMALL</small>
         </span>
       </router-link>
 

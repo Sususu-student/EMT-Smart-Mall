@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { agentApi } from '@/api'
 import type { LlmStatus } from '@/types'
+import PrismLogo from '@/components/PrismLogo.vue'
 
 const status = ref<LlmStatus | null>(null)
 
@@ -19,8 +20,9 @@ onMounted(async () => {
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="footer-logo">
-          <span class="brand-mark">智</span>
-          <strong>智选商城</strong>
+          <PrismLogo :size="38" :animated="'hover'" />
+          <strong>智选</strong>
+          <small>PRISMALL</small>
         </div>
         <p>以大语言模型为核心的智能导购电商平台。对话即搜索，推荐有依据，对比可解释。</p>
         <div class="status">
@@ -57,7 +59,7 @@ onMounted(async () => {
     </div>
 
     <div class="container footer-bottom">
-      <span>© 2026 智选商城 · 本科毕业设计演示项目</span>
+      <span>© 2026 智选 PRISMALL · 本科毕业设计演示项目</span>
       <span>演示数据，不产生真实交易</span>
     </div>
   </footer>
@@ -101,6 +103,14 @@ onMounted(async () => {
   place-items: center;
   font-family: 'Noto Serif SC', 'Songti SC', serif;
   font-size: 20px;
+}
+
+.footer-logo small {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  color: var(--muted-light);
+  transform: translateY(1px);
 }
 
 .footer-logo strong {
